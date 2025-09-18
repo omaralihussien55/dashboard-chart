@@ -1,3 +1,4 @@
+"use client"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
   Breadcrumb,
@@ -14,8 +15,11 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { ModeToggle } from "../_mycomponent/ToggleDarkMode"
+import BtnTranlate from "../_mycomponent/BtnTranslate"
+import { useTranslation } from "react-i18next"
 
 export default function Page() {
+  const { t } = useTranslation("common")
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -28,7 +32,7 @@ export default function Page() {
               <BreadcrumbList>
                 <BreadcrumbItem className="hidden md:block">
                   <BreadcrumbLink href="#">
-                    Building Your Application
+                    {t("welcome")}
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="hidden md:block" />
@@ -38,6 +42,7 @@ export default function Page() {
               </BreadcrumbList>
             </Breadcrumb>
             <ModeToggle />
+            <BtnTranlate />
           </div>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
